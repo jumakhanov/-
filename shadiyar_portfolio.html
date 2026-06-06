@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Шадияр Жумакханов — Начальник отдела сбыта</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0a0a;
+    --bg2: #111111;
+    --bg3: #1a1a1a;
+    --accent: #c8a96e;
+    --accent2: #e8c98e;
+    --text: #f0ede8;
+    --muted: #888882;
+    --border: rgba(200,169,110,0.18);
+    --sans: 'DM Sans', sans-serif;
+    --serif: 'Playfair Display', serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 0.5px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    letter-spacing: 0.02em;
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .nav-links { display: flex; gap: 2.4rem; list-style: none; }
+  .nav-links a {
+    color: var(--muted); font-size: 0.82rem; text-decoration: none;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 8rem 4rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 80% 50%, rgba(200,169,110,0.06) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 20% 80%, rgba(200,169,110,0.04) 0%, transparent 60%);
+  }
+
+  .hero-line {
+    position: absolute; top: 0; right: 28%; width: 0.5px;
+    height: 100%; background: var(--border);
+  }
+
+  .hero-content { position: relative; z-index: 1; max-width: 700px; }
+
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 2rem;
+  }
+  .hero-tag::before {
+    content: ''; display: block; width: 32px; height: 0.5px; background: var(--accent);
+  }
+
+  .hero-name {
+    font-family: var(--serif);
+    font-size: clamp(3rem, 7vw, 6rem);
+    font-weight: 900;
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-name em {
+    font-style: normal;
+    color: var(--accent);
+  }
+
+  .hero-title {
+    font-size: 1rem;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    margin-bottom: 2.5rem;
+    max-width: 480px;
+  }
+
+  .hero-cta {
+    display: inline-flex; gap: 1rem; flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 0.8rem 2rem;
+    font-family: var(--sans);
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.25s;
+    cursor: pointer;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #0a0a0a;
+    font-weight: 500;
+  }
+  .btn-primary:hover { background: var(--accent2); }
+
+  .btn-outline {
+    border: 0.5px solid var(--accent);
+    color: var(--accent);
+    background: transparent;
+  }
+  .btn-outline:hover { background: rgba(200,169,110,0.08); }
+
+  .hero-stats {
+    position: absolute; right: 4rem; bottom: 4rem; z-index: 1;
+    display: flex; flex-direction: column; gap: 2rem;
+    text-align: right;
+  }
+
+  .stat-num {
+    font-family: var(--serif);
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* SECTION COMMONS */
+  section { padding: 6rem 4rem; }
+
+  .section-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 1.2rem;
+  }
+  .section-tag::before {
+    content: ''; display: block; width: 24px; height: 0.5px; background: var(--accent);
+  }
+
+  h2.section-heading {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 4vw, 3.4rem);
+    font-weight: 900;
+    line-height: 1.08;
+    margin-bottom: 1rem;
+    letter-spacing: -0.01em;
+  }
+
+  .section-sub {
+    color: var(--muted);
+    max-width: 540px;
+    font-size: 1rem;
+    margin-bottom: 3.5rem;
+  }
+
+  /* ABOUT */
+  .about { background: var(--bg2); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+    max-width: 1100px;
+  }
+
+  .about-body {
+    font-size: 1.05rem;
+    line-height: 1.85;
+    color: rgba(240,237,232,0.82);
+  }
+
+  .about-body p + p { margin-top: 1.2rem; }
+
+  .about-right {
+    padding-top: 1rem;
+  }
+
+  .company-badge {
+    display: inline-flex; align-items: center; gap: 10px;
+    border: 0.5px solid var(--border);
+    padding: 0.8rem 1.2rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .company-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent);
+    animation: pulse 2.4s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  .company-name { font-size: 0.82rem; letter-spacing: 0.08em; color: var(--muted); }
+
+  .timeline { display: flex; flex-direction: column; gap: 0; }
+
+  .timeline-item {
+    display: flex; gap: 1.5rem;
+    padding-bottom: 2rem;
+    position: relative;
+  }
+
+  .timeline-item:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    left: 5px; top: 12px; bottom: 0;
+    width: 0.5px;
+    background: var(--border);
+  }
+
+  .tl-dot {
+    width: 11px; height: 11px;
+    border: 1.5px solid var(--accent);
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 4px;
+    background: var(--bg2);
+    position: relative; z-index: 1;
+  }
+
+  .tl-year {
+    font-size: 0.72rem; letter-spacing: 0.1em;
+    color: var(--accent); text-transform: uppercase;
+    margin-bottom: 0.25rem;
+  }
+
+  .tl-role {
+    font-size: 0.92rem; font-weight: 500;
+    margin-bottom: 0.15rem;
+  }
+
+  .tl-place { font-size: 0.82rem; color: var(--muted); }
+
+  /* SKILLS */
+  .skills { background: var(--bg); }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    max-width: 1100px;
+  }
+
+  .skill-card {
+    background: var(--bg);
+    padding: 2.2rem 1.8rem;
+    transition: background 0.2s;
+    position: relative;
+  }
+
+  .skill-card:hover { background: var(--bg3); }
+
+  .skill-icon {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: var(--accent);
+  }
+
+  .skill-title {
+    font-size: 0.9rem;
+    font-weight: 500;
+    line-height: 1.4;
+    margin-bottom: 0.4rem;
+  }
+
+  .skill-desc {
+    font-size: 0.78rem;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+
+  /* EXPERTISE STRIP */
+  .expertise-strip {
+    background: var(--accent);
+    padding: 2rem 4rem;
+    overflow: hidden;
+  }
+
+  .marquee-wrap {
+    display: flex;
+    white-space: nowrap;
+    animation: marquee 24s linear infinite;
+    width: max-content;
+  }
+
+  .marquee-item {
+    display: inline-flex; align-items: center; gap: 1.2rem;
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #0a0a0a;
+    padding-right: 3rem;
+  }
+
+  .marquee-sep {
+    display: inline-block;
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: rgba(10,10,10,0.35);
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* CONTACT */
+  .contact { background: var(--bg2); }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    max-width: 1100px;
+    align-items: start;
+  }
+
+  .contact-item {
+    display: flex; gap: 1.2rem; align-items: flex-start;
+    padding: 1.8rem 0;
+    border-bottom: 0.5px solid var(--border);
+  }
+
+  .contact-icon {
+    width: 44px; height: 44px;
+    display: flex; align-items: center; justify-content: center;
+    border: 0.5px solid var(--border);
+    flex-shrink: 0;
+    color: var(--accent);
+    font-size: 1.2rem;
+  }
+
+  .contact-label {
+    font-size: 0.72rem; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--muted);
+    margin-bottom: 0.25rem;
+  }
+
+  .contact-value {
+    font-size: 0.95rem; color: var(--text);
+  }
+
+  .contact-value a { color: var(--accent); text-decoration: none; }
+  .contact-value a:hover { text-decoration: underline; }
+
+  .contact-right {
+    padding-top: 0.5rem;
+  }
+
+  .contact-quote {
+    font-family: var(--serif);
+    font-size: 1.7rem;
+    font-weight: 400;
+    line-height: 1.4;
+    color: rgba(240,237,232,0.55);
+    margin-bottom: 2rem;
+    font-style: italic;
+  }
+
+  .contact-quote strong {
+    color: var(--accent);
+    font-style: normal;
+    font-weight: 900;
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 2rem 4rem;
+    border-top: 0.5px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.75rem; color: var(--muted);
+    letter-spacing: 0.08em;
+  }
+
+  /* ANIMATIONS */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 800px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { padding: 6rem 1.5rem 8rem; }
+    .hero-stats { position: static; flex-direction: row; text-align: left; margin-top: 3rem; gap: 2.5rem; }
+    section { padding: 4rem 1.5rem; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .expertise-strip { padding: 1.5rem; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+    .hero-line { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Ш. Жумакханов</a>
+  <ul class="nav-links">
+    <li><a href="#about">О себе</a></li>
+    <li><a href="#skills">Навыки</a></li>
+    <li><a href="#contact">Контакты</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-line"></div>
+
+  <div class="hero-content">
+    <div class="hero-tag">Начальник отдела сбыта</div>
+    <h1 class="hero-name">
+      Шадияр<br><em>Жумакханов</em>
+    </h1>
+    <p class="hero-title">
+      Реализация нефтепродуктов · Тендерная деятельность · Развитие партнёрских отношений<br>
+      ТОО «Каскор-Машзавод»
+    </p>
+    <div class="hero-cta">
+      <a href="#about" class="btn btn-primary">Узнать больше</a>
+      <a href="#contact" class="btn btn-outline">Написать мне</a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div>
+      <div class="stat-num">6+</div>
+      <div class="stat-label">лет опыта</div>
+    </div>
+    <div>
+      <div class="stat-num">B2B</div>
+      <div class="stat-label">продажи</div>
+    </div>
+    <div>
+      <div class="stat-num">∞</div>
+      <div class="stat-label">рост</div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERTISE STRIP -->
+<div class="expertise-strip">
+  <div class="marquee-wrap" id="marquee">
+    <span class="marquee-item">Тендерные площадки <span class="marquee-sep"></span></span>
+    <span class="marquee-item">Реализация нефтепродуктов <span class="marquee-sep"></span></span>
+    <span class="marquee-item">Деловые переговоры <span class="marquee-sep"></span></span>
+    <span class="marquee-item">Договорная работа <span class="marquee-sep"></span></span>
+    <span class="marquee-item">Закупочная деятельность <span class="marquee-sep"></span></span>
+    <span class="marquee-item">Работа с клиентами <span class="marquee-sep"></span></span>
+    <span class="marquee-item">Тендерные площадки <span class="marquee-sep"></span></span>
+    <span class="marquee-item">Реализация нефтепродуктов <span class="marquee-sep"></span></span>
+    <span class="marquee-item">Деловые переговоры <span class="marquee-sep"></span></span>
+    <span class="marquee-item">Договорная работа <span class="marquee-sep"></span></span>
+    <span class="marquee-item">Закупочная деятельность <span class="marquee-sep"></span></span>
+    <span class="marquee-item">Работа с клиентами <span class="marquee-sep"></span></span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="section-tag">О себе</div>
+  <h2 class="section-heading">Профессионал<br>в сфере продаж<br>и закупок</h2>
+
+  <div class="about-grid fade-up">
+    <div>
+      <p class="about-body">
+        Здравствуйте! Я являюсь начальником отдела сбыта в ТОО «Каскор-Машзавод». Моя профессиональная деятельность связана с реализацией нефтепродуктов, участием в тендерах и проведением деловых переговоров с партнёрами и заказчиками.
+      </p>
+      <br>
+      <p class="about-body">
+        Имею более 6 лет опыта работы в сфере закупок и снабжения, что позволило мне приобрести глубокие знания тендерных процедур, договорной работы и организации эффективного взаимодействия с поставщиками и клиентами. В настоящее время успешно применяю этот опыт в сфере продаж и развития бизнеса.
+      </p>
+      <br>
+      <p class="about-body">
+        В своей работе ориентируюсь на достижение поставленных целей, развитие долгосрочных партнёрских отношений и постоянное повышение эффективности бизнес-процессов. Стремлюсь к профессиональному и карьерному росту, открыт к новым вызовам и возможностям.
+      </p>
+    </div>
+
+    <div class="about-right">
+      <div class="company-badge">
+        <div class="company-dot"></div>
+        <div class="company-name">ТОО «Каскор-Машзавод» · Астана</div>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="tl-dot"></div>
+          <div>
+            <div class="tl-year">Сейчас</div>
+            <div class="tl-role">Начальник отдела сбыта</div>
+            <div class="tl-place">ТОО «Каскор-Машзавод»</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="tl-dot"></div>
+          <div>
+            <div class="tl-year">Ранее</div>
+            <div class="tl-role">Специалист по закупкам и снабжению</div>
+            <div class="tl-place">Более 6 лет практики</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="tl-dot"></div>
+          <div>
+            <div class="tl-year">Экспертиза</div>
+            <div class="tl-role">Тендерные процедуры и договорная работа</div>
+            <div class="tl-place">B2B продажи и развитие бизнеса</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills" id="skills">
+  <div class="section-tag">Компетенции</div>
+  <h2 class="section-heading">Профессиональные<br>навыки</h2>
+  <p class="section-sub">Широкий спектр компетенций, охватывающий весь цикл продаж и закупочной деятельности.</p>
+
+  <div class="skills-grid fade-up">
+    <div class="skill-card">
+      <div class="skill-icon">⚡</div>
+      <div class="skill-title">Работа на тендерных площадках</div>
+      <div class="skill-desc">Опыт участия и победы в государственных и коммерческих тендерах.</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">📋</div>
+      <div class="skill-title">Тендерная документация</div>
+      <div class="skill-desc">Подготовка и сопровождение полного пакета тендерной документации.</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🤝</div>
+      <div class="skill-title">Ведение переговоров</div>
+      <div class="skill-desc">Проведение деловых переговоров с партнёрами и заказчиками на высоком уровне.</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">📝</div>
+      <div class="skill-title">Договорная работа</div>
+      <div class="skill-desc">Заключение и сопровождение договоров, контроль выполнения обязательств.</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🛢️</div>
+      <div class="skill-title">Реализация нефтепродуктов</div>
+      <div class="skill-desc">Продажи и организация поставок нефтепродуктов корпоративным клиентам.</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🔍</div>
+      <div class="skill-title">Закупочная деятельность</div>
+      <div class="skill-desc">Организация закупок, оптимизация цепочки поставок и взаимодействие с поставщиками.</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">📊</div>
+      <div class="skill-title">Анализ коммерческих предложений</div>
+      <div class="skill-desc">Оценка и сравнение коммерческих предложений для принятия оптимальных решений.</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🌐</div>
+      <div class="skill-title">Работа с клиентами и поставщиками</div>
+      <div class="skill-desc">Выстраивание долгосрочных партнёрских отношений и развитие клиентской базы.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-tag">Контакты</div>
+  <h2 class="section-heading">Давайте<br>работать вместе</h2>
+
+  <div class="contact-grid fade-up">
+    <div>
+      <div class="contact-item">
+        <div class="contact-icon">☎</div>
+        <div>
+          <div class="contact-label">Телефон (внутренний)</div>
+          <div class="contact-value">4303</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">✉</div>
+        <div>
+          <div class="contact-label">Электронная почта</div>
+          <div class="contact-value"><a href="mailto:s.jumakhanov@kkmz.kz">s.jumakhanov@kkmz.kz</a></div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🏢</div>
+        <div>
+          <div class="contact-label">Компания</div>
+          <div class="contact-value">ТОО «Каскор-Машзавод»</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div>
+          <div class="contact-label">Город</div>
+          <div class="contact-value">Астана, Казахстан</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-right">
+      <p class="contact-quote">
+        Открыт к новым<br>вызовам и<br><strong>возможностям</strong><br>для развития.
+      </p>
+      <a href="mailto:s.jumakhanov@kkmz.kz" class="btn btn-primary">Написать письмо</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2025 Шадияр Жумакханов</span>
+  <span>Начальник отдела сбыта · ТОО «Каскор-Машзавод»</span>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  const m = document.getElementById('marquee');
+  if (m) {
+    const clone = m.innerHTML;
+    m.innerHTML = clone + clone;
+  }
+</script>
+</body>
+</html>
